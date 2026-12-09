@@ -1,0 +1,35 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+EXPERIMENT 12
+
+AIM
+To understand the concept of virtualization by creating and using a virtual machine in a virtualization environment.
+
+CONCEPTS USED
+- Virtualization: running multiple virtual computers (VMs) on one physical computer
+- Host OS / hypervisor (Oracle VirtualBox) / guest OS (Ubuntu)
+- VM resources: CPU, RAM (2048 MB), virtual disk (VDI, dynamically allocated, 20 GB), network
+- Requirements: 4 GB RAM recommended, Ubuntu ISO, Internet
+- Basic Linux commands inside the VM
+
+Concept:  Physical Computer -> VirtualBox -> Virtual Machine -> Ubuntu Linux
+
+CODE / COMMANDS
+# Part A - Create the VM (VirtualBox GUI)
+#  1. Install Oracle VirtualBox
+#  2. New -> Name: Ubuntu-Lab -> Type: Linux -> Version: Ubuntu (64-bit)
+#  3. Memory: 2048 MB
+#  4. Create a virtual hard disk now -> VDI -> Dynamically allocated -> 20 GB -> Create
+#  5. Start -> select Ubuntu ISO -> install Ubuntu -> create username/password
+
+# Part B - Using the Virtual Machine (Ubuntu terminal)
+pwd                                  # check current directory
+ls                                   # display files
+mkdir lab                            # create directory
+cd lab                               # enter directory
+echo "Virtualization Lab" > test.txt # create file
+cat test.txt                         # display file
+uname -a                             # check operating system
+free -h                              # check memory

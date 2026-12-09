@@ -1,0 +1,146 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+EXPERIMENT 1
+(a) Installation: Configuration & Customisations of Linux
+(b) Introduction to GCC compiler: Basics of GCC, Compilation of program, Execution of program
+(c) Time stamping, Automating the execution using makefile
+
+AIM
+(a) To install and configure a Linux distribution (Ubuntu) on an Oracle VirtualBox virtual machine.
+(b) To understand the GCC toolchain and compile and execute a C program using GCC.
+(c) To understand file time stamping and automate compilation of a multi-file C project using a makefile.
+
+CONCEPTS USED
+(a) Linux kernel and distributions (open source, GPL), VirtualBox VM (RAM, CPU, VDI virtual disk,
+    dynamically allocated / fixed size), ISO boot, Guest Additions.
+(b) GCC (GNU Compiler Collection); four stages of compilation: Preprocessing (-E, .i), Compilation (-S, .s),
+    Assembly (-c, .o), Linking (-o); flags -Wall, -o; running binaries and checking exit codes.
+(c) File timestamps (access / modify / change), touch, stat; make and makefile (target, dependency, command),
+    separate compilation, header file, incremental builds, "make clean".
+
+------------------------------------------------------------------
+(a) CODE / COMMANDS
+------------------------------------------------------------------
+# Installation is GUI based (VirtualBox). Steps:
+# 1. Download and install Oracle VirtualBox (https://www.virtualbox.org/)
+# 2. Download an Ubuntu ISO
+# 3. VirtualBox -> New -> Type: Linux, Version: Ubuntu (64-bit) -> set RAM
+# 4. Create virtual hard disk now -> VDI -> Dynamically allocated -> set size
+# 5. Settings -> Storage -> choose Ubuntu ISO as optical drive
+# 6. Start VM -> follow installer -> eject ISO -> restart
+
+# Verification commands used after installation (from sample output):
+lsb_release -a 2>/dev/null || head -4 /etc/os-release
+uname -a
+hostnamectl 2>/dev/null | head -8
+whoami; date
+
+------------------------------------------------------------------
+(b) CODE / COMMANDS
+------------------------------------------------------------------
+# Check / install GCC
+gcc --version
+sudo apt update
+sudo apt install build-essential
+gcc --version
+
+# hello.c  (as given in the practical file)
+#include<stdio.h>
+void main() {
+    printf("Hello");
+}
+
+# hello.c  (version used to produce the sample output)
+#include <stdio.h>
+int main(void) {
+    printf("Hello, GCC!\n");
+    return 0;
+}
+
+# Compile and run
+gcc --version | head -1
+cat -n hello.c
+gcc -Wall -c hello.c         # compile to object file hello.o
+gcc hello.o -o hello         # link
+./hello
+ls -l hello.c hello.o hello
+
+# Optional: the four stages of compilation separately
+gcc -E hello.c -o hello.i    # preprocessing
+gcc -S hello.i -o hello.s    # compilation to assembly
+gcc -c hello.s -o hello.o    # assembly to object code
+gcc hello.o -o hello         # linking
+
+------------------------------------------------------------------
+(c) CODE
+------------------------------------------------------------------
+# main.c
+#include<stdio.h>
+#include "calc.h"
+void main()
+{
+    int a,b,c;
+    printf("Welcome to main\n");
+    a = add(3,4);
+    printf("sum is %d\n",a);
+    b = sub(3,2);
+    printf("sub is %d\n",b);
+    c = mul(3,2);
+    printf("mul is %d\n",c);
+}
+
+# add.c
+#include<stdio.h>
+#include "calc.h"
+int add(int a,int b)
+{
+    return a+b;
+}
+
+# sub.c
+#include<stdio.h>
+#include "calc.h"
+int sub(int a,int b)
+{
+    return a-b;
+}
+
+# mul.c
+#include<stdio.h>
+#include "calc.h"
+int mul(int a,int b)
+{
+    return a*b;
+}
+
+# calc.h
+int add(int ,int);
+int sub(int,int);
+int mul(int,int);
+
+# makefile  (command lines must start with a TAB)
+test.exe: main.o add.o sub.o mul.o
+	gcc -o test.exe main.o add.o sub.o mul.o
+main.o: main.c calc.h
+	gcc -c main.c
+add.o: add.c calc.h
+	gcc -c add.c
+sub.o: sub.c calc.h
+	gcc -c sub.c
+mul.o: mul.c calc.h
+	gcc -c mul.c
+clean:
+	rm -f *.o *.exe
+
+# Time stamping + build commands
+touch File2.txt
+stat File2.txt | tail -5
+touch -m -t 202210181920.10 File2.txt     # set modify time manually
+stat File2.txt | tail -5
+cat makefile
+make
+./test.exe
+touch mul.c && make                        # only mul.o is rebuilt
+make clean

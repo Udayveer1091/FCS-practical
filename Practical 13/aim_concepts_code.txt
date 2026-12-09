@@ -1,0 +1,44 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+EXPERIMENT 13
+
+AIM
+To analyze computer system performance by monitoring CPU utilization, memory usage, disk activity, and running
+processes using Linux system monitoring commands such as top, htop, vmstat, iostat, and free.
+
+CONCEPTS USED
+- System performance monitoring: CPU utilization, memory/swap usage, disk I/O, running processes
+- top: live process view (PID, %CPU, %MEM, load average); quit with q
+- htop: interactive process viewer; quit with F10 (install: sudo apt install htop)
+- vmstat: procs, memory, swap, io, system, cpu statistics; "vmstat 2" refreshes every 2 seconds
+- iostat (package sysstat): CPU and disk read/write statistics
+- free -h: total / used / free / available memory and swap
+
+CODE / COMMANDS
+# Step 2: CPU and running processes
+top                       # press q to exit
+
+# Step 3: interactive monitoring
+sudo apt update
+sudo apt install htop
+htop                      # press F10 to exit
+
+# Step 4: system performance
+vmstat
+vmstat 2                  # continuous, every 2 seconds (Ctrl + C to stop)
+
+# Step 5: disk activity
+sudo apt install sysstat
+iostat
+iostat 2                  # continuous (Ctrl + C to stop)
+
+# Step 6: memory
+free -h
+
+# Used in the sample output
+top -bn1 | head -15
+vmstat 1 5
+iostat 2>/dev/null | head -12 || echo "iostat not installed"
+ps aux --sort=-%cpu | head -6

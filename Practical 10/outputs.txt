@@ -1,0 +1,33 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+OUTPUT - EXPERIMENT 10
+
+(The practical file has no terminal screenshot for this experiment; the output below is the expected
+ result of the commands listed in the file.)
+
+$ pwd
+/home/<username>
+
+$ ls
+
+$ mkdir cloudlab
+
+$ cd cloudlab
+
+$ echo "Hello Cloud" > test.txt
+
+$ cat test.txt
+Hello Cloud
+
+Observation (from file):
+A virtual machine was successfully created and accessed through the cloud. Basic Linux commands were
+successfully executed. This demonstrates IaaS.
+PaaS: the application can be developed and deployed using the cloud platform.
+SaaS: no server or operating system needs to be managed.
+
+Result (from file):
+The IaaS, PaaS, and SaaS cloud service models were studied successfully. IaaS was practically demonstrated
+by creating a cloud-based virtual machine, while PaaS and SaaS were understood through cloud application
+platforms and online software services.

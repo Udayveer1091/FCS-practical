@@ -1,0 +1,62 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+EXPERIMENT 9
+
+AIM
+To create and manage a GitHub repository and synchronize local and remote repositories using basic Git commands.
+
+CONCEPTS USED
+- Remote repositories and GitHub; remote alias "origin"
+- git remote add / git remote -v
+- git push (-u sets upstream tracking), git clone, git fetch, git pull (= fetch + merge)
+- Branch naming: git branch -M main
+- Authentication over HTTPS (Personal Access Token) or SSH key
+- Synchronizing multiple working copies of one repository
+
+CODE / COMMANDS
+# Step 1 (GitHub web): + -> New repository -> name: github-sync-demo -> leave README/.gitignore/license
+#                      unchecked -> Create repository -> copy the HTTPS/SSH URL
+
+# Step 2: Create and link local repository
+mkdir ~/github-sync-demo
+cd ~/github-sync-demo
+git init
+echo "# GitHub Synchronization Lab" > README.md
+echo "console.log('Sync complete!');" > index.js
+git add .
+git commit -m "feat: Initial project setup"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/github-sync-demo.git
+git remote -v
+
+# Step 3: Push local commits to GitHub
+git push -u origin main
+# (use GitHub username + Personal Access Token as password when prompted)
+
+# Step 4: Clone the remote repository (simulate a second machine)
+cd ~
+git clone https://github.com/YOUR_USERNAME/github-sync-demo.git cloned_project
+cd ~/cloned_project
+git log --oneline
+
+# Step 5: Make changes in the cloned copy and push
+echo "New line added from secondary environment." >> README.md
+git add README.md
+git commit -m "docs: Update README from secondary workspace"
+git push
+
+# Step 6: Pull updates in the original workspace
+cd ~/github-sync-demo
+git pull origin main
+cat README.md
+git log --oneline
+
+# Command guide
+# git remote add <name> <url> -> binds a remote URL to a local alias
+# git remote -v               -> lists configured remotes
+# git push <remote> <branch>  -> uploads commits (-u on first push)
+# git clone <url> [dir]       -> downloads a full repository
+# git fetch <remote>          -> downloads updates without merging
+# git pull <remote> <branch>  -> fetch + merge

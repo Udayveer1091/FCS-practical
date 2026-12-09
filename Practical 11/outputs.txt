@@ -1,0 +1,42 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+OUTPUT - EXPERIMENT 11
+
+(The practical file has no terminal screenshot for this experiment, and the observation table is blank.
+ Expected output given in the file: "Cloud Computing Lab" for cat test.txt. Free/uname values below are the
+ sample values from the Ubuntu 24.04 cloud VM used in the other experiments.)
+
+$ pwd
+/home/<username>
+
+$ ls
+
+$ mkdir cloudlab
+
+$ cd cloudlab
+
+$ echo "Cloud Computing Lab" > test.txt
+
+$ cat test.txt
+Cloud Computing Lab
+
+$ whoami
+root
+
+$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           3.9Gi       261Mi       3.6Gi        12Mi       287Mi       3.6Gi
+Swap:             0B          0B          0B
+
+$ df -h
+(shows available and used disk space of the VM - value depends on the VM)
+
+$ uname -a
+Linux vm 6.18.44-fc-v880 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+
+Result (from file):
+A cloud-based Ubuntu Linux virtual machine was successfully created and configured. Basic Linux operations
+such as creating directories, creating and displaying files, checking memory, checking disk space, and viewing
+system information were successfully performed.

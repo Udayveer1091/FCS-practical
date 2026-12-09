@@ -1,0 +1,32 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+EXPERIMENT 11
+
+AIM
+To create and configure a cloud-based virtual machine and perform basic Linux operations on the virtual machine.
+
+CONCEPTS USED
+- Virtual Machine (VM): software-based computer on physical or cloud infrastructure
+- Cloud-based VM on Google Cloud Compute Engine (IaaS); SSH from the browser
+- VM configuration: name, OS (Ubuntu Linux), machine type, boot disk, network
+- Linux commands: pwd, ls, mkdir, cd, echo, cat, whoami, free -h, df -h, uname -a
+
+CODE / COMMANDS
+# VM creation (Google Cloud Console)
+#  Navigation Menu -> Compute Engine -> VM Instances -> Create Instance
+#  VM Name: cloud-lab-vm | OS: Ubuntu Linux | Machine type: small/basic | Boot disk: Ubuntu | Network: Default
+#  Click Create -> click SSH next to cloud-lab-vm
+
+# Basic Linux operations on the VM
+pwd                                  # display current directory
+ls                                   # list files and folders
+mkdir cloudlab                       # create directory
+cd cloudlab                          # enter directory
+echo "Cloud Computing Lab" > test.txt  # create file with text
+cat test.txt                         # display file contents
+whoami                               # current user
+free -h                              # memory usage
+df -h                                # disk space
+uname -a                             # Linux / kernel information

@@ -1,0 +1,71 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+EXPERIMENT 7
+
+AIM
+To understand the basic concepts of version control and perform fundamental Git operations such as
+repository creation, staging, committing, and viewing commit history.
+
+CONCEPTS USED
+- Distributed Version Control System (DVCS)
+- Three file states / areas: working directory, staging area (index), local repository
+- git config (user.name, user.email, init.defaultBranch)
+- git init, git status, git add, git commit, git diff, git log (--oneline, --stat, --graph)
+- Commits as snapshots; commit hash, author, date, message
+
+CODE / COMMANDS
+# Install Git
+sudo apt update
+sudo apt install git -y          # Ubuntu/Debian
+sudo dnf install git -y          # Fedora/RHEL
+brew install git                 # macOS (Homebrew)
+git --version
+
+# One-time configuration
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+git config --global init.defaultBranch main
+git config --list
+
+# 1. Repository initialization
+mkdir ~/git_demo
+cd ~/git_demo
+git init
+
+# 2. Creating and inspecting untracked files
+echo "# Git Fundamentals Demo" > README.md
+echo "console.log('Hello Git');" > app.js
+git status
+
+# 3. Staging changes
+git add README.md          # stage a single file
+git add .                  # stage all files
+git status
+
+# 4. Committing
+git commit -m "Initial commit: Add README.md and app.js"
+git status
+
+# 5. Modify file, review differences, second commit
+echo "This lab covers basic Git operations." >> README.md
+git diff
+git add README.md
+git commit -m "docs: Update README with lab summary"
+
+# 6. Viewing commit history
+git log
+git log --oneline
+git log --stat
+git log --graph --oneline
+
+# Command guide
+# git init            -> initializes a new empty repository
+# git status          -> shows status of working directory and staging area
+# git add <file>      -> stages file changes for next commit
+# git add .           -> stages all modified and untracked files
+# git commit -m "msg" -> saves staged changes into history
+# git diff            -> line-by-line differences between working copy and staging area
+# git log             -> chronological commit history
+# git log --oneline   -> simplified single-line history

@@ -1,0 +1,48 @@
+Fundamentals of Computer Science (26CSE0107)
+Name: Udayveer | Roll No: 2610990422 | Group: G10
+======================================================================
+
+EXPERIMENT 3
+
+AIM
+Execute directory-oriented commands: cd, pwd, mkdir, rmdir and their options.
+
+CONCEPTS USED
+- Filesystem hierarchy, absolute vs relative paths, current working directory
+- pwd: -L (logical, shows symlink path) and -P (physical, resolves symlinks)
+- cd: ~, .., -, /, -P ; $HOME and $OLDPWD variables
+- mkdir: -p (create parents), -m (set permissions at creation), -v (verbose)
+- rmdir: -p (remove parents), -v (verbose), --ignore-fail-on-non-empty; removes only EMPTY directories
+- Symbolic links (ln -s) and permission bits (755 = rwxr-xr-x)
+
+CODE / COMMANDS
+# pwd options
+cd link_dir
+pwd -L        # logical path   e.g. /home/user/link_dir
+pwd -P        # physical path  e.g. /var/www/html
+
+# cd options
+cd            # or cd ~  -> home directory
+cd ..         # parent directory
+cd -          # previous directory ($OLDPWD)
+cd /          # root directory
+
+# mkdir - create deep structure with permissions 755
+mkdir -pm 755 app/build/logs/2026
+
+# rmdir - remove nested empty directories
+rmdir -pv grandparent/parent/nested
+
+# Complete lab sequence (from sample output)
+mkdir ~/dir_lab && cd ~/dir_lab && pwd
+mkdir -pm 755 app/build/logs/2026
+ls -lR app
+cd app/build && pwd
+cd -
+cd .. 2>/dev/null; cd ~/dir_lab; pwd
+mkdir -p /tmp/real_dir && ln -s /tmp/real_dir ~/link_dir
+cd ~/link_dir && pwd -L && pwd -P
+cd ~/dir_lab
+mkdir -p grandparent/parent/nested
+rmdir -pv grandparent/parent/nested
+cd ~ && rm -rf ~/dir_lab ~/link_dir /tmp/real_dir
